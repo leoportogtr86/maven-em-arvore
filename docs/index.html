@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f3f6fa">
+  <meta name="description" content="Abra a árvore de dependências Maven e descubra qual biblioteca trouxe cada dependência transitiva.">
+  <link rel="icon" href="./mark.svg" type="image/svg+xml">
+  <title>Maven em Árvore</title>
+  <script type="module" crossorigin src="./assets/index-e036h9TP.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-ab1W6kDV.css">
+</head>
+<body>
+  <header class="shell top">
+    <a class="brand" href="./"><img src="./mark.svg" width="31" height="31" alt="">Maven em Árvore</a>
+    <a id="guide-link" href="#guia">Como gerar</a>
+  </header>
+  <main class="shell">
+    <div class="intro">
+      <h1>Descubra quem trouxe cada dependência.</h1>
+      <p>Abra um relatório do Maven e siga o caminho das bibliotecas.</p>
+      <div class="toolbar">
+        <button id="open" class="button primary" type="button">Abrir relatório JSON</button>
+        <input id="file" type="file" accept=".json,application/json" hidden>
+        <button id="demo" class="button outlined" type="button">Carregar exemplo</button>
+        <span>Nenhum arquivo é enviado.</span>
+      </div>
+      <p id="import-status" role="status"></p>
+    </div>
+    <div class="workspace">
+      <section class="panel" aria-labelledby="tree-title">
+        <h2 id="tree-title">Árvore de dependências</h2>
+        <div class="filters">
+          <div class="search">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="5.5"/><path d="m15 15 5 5"/></svg>
+            <label class="sr-only" for="search">Buscar dependência</label>
+            <input id="search" type="search" placeholder="Buscar artefato (ex.: jackson)" maxlength="160" autocomplete="off">
+          </div>
+          <div class="scope-filter">
+            <label for="scope">Escopo:</label>
+            <select id="scope"><option value="">Todos</option></select>
+          </div>
+        </div>
+        <p id="result-count" class="result-count" role="status"></p>
+        <ul id="rows" class="rows" aria-label="Dependências"></ul>
+        <p id="empty" class="empty" hidden>Nenhuma dependência combina com os filtros.</p>
+        <button class="button outlined more" id="more" type="button" hidden>Mostrar mais</button>
+      </section>
+      <aside class="panel inspector" aria-labelledby="path-title">
+        <h2 id="path-title">Caminho da dependência</h2>
+        <div id="inspector" aria-live="polite"></div>
+        <button type="button" class="button copy" id="copy-path">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="7" width="12" height="13" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h2"/></svg>
+          Copiar caminho
+        </button>
+        <p id="copy-status" class="micro-status" role="status"></p>
+      </aside>
+    </div>
+    <details class="panel guide" id="guia">
+      <summary>Como gerar o relatório</summary>
+      <p>Na pasta do módulo Maven, rode:</p>
+      <pre><code id="maven-command">mvn org.apache.maven.plugins:maven-dependency-plugin:3.7.0:tree -DoutputType=json -DoutputFile=dependencias.json</code></pre>
+      <button id="copy-command" class="button outlined" type="button">Copiar comando</button>
+      <span id="command-status" class="micro-status" role="status"></span>
+      <p>Abra o <code>dependencias.json</code> gerado. Em projetos multimódulo, abra um relatório de cada vez. Arquivos de até 5 MB.</p>
+      <p>O site mostra o que o Maven colocou na árvore. Ele não executa seu projeto nem determina por conta própria por que uma versão foi escolhida.</p>
+      <p><a href="https://maven.apache.org/plugins/maven-dependency-plugin/tree-mojo.html">Documentação do Apache Maven ↗</a></p>
+    </details>
+  </main>
+  <footer class="shell bottom"><span>Maven em Árvore</span><a href="https://github.com/leoportogtr86/maven-em-arvore">Código no GitHub ↗</a></footer>
+</body>
+</html>
