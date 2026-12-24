@@ -80,3 +80,16 @@ code{font-family:var(--mono);padding:1px 4px;border-radius:5px;background:#ecf1f
 @media(max-width:780px){.shell{width:calc(100% - 30px)}.workspace{grid-template-columns:minmax(0,1fr)}.inspector{min-height:240px}.top{min-height:54px}.brand{font-size:1.13rem}.brand img{width:24px}.top>a:not(.brand){font-size:.87rem}.panel{padding:13px}}
 @media(max-width:460px){.filters{grid-template-columns:1fr;gap:8px}.row-pick{grid-template-columns:minmax(0,1fr) minmax(42px,auto);gap:5px}.row-pick .version{grid-column:2;font-size:.72rem}.row-pick>span:first-child{grid-row:1 / span 2}.line{grid-template-columns:26px minmax(0,1fr)}.disclose{width:25px}.row{padding-left:min(calc(var(--depth) * 13px),20%)}.row[data-indented="true"]::before{left:calc(min(calc(var(--depth) * 13px),20%) - 7px);width:7px}.toolbar{gap:8px;margin-top:15px}.toolbar span{width:100%}.intro{padding-bottom:12px}}
 @media(max-width:460px){.row-pick .group{max-width:100%;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}}
+
+/* Visual polish: the dependency tree is the main content, not the panel chrome. */
+h1 { line-height: 1.14; letter-spacing: -.045em; }
+.panel { border-radius: 9px; }
+.button, .scope-filter select, .search input, .disclose { min-height: 44px; }
+.result-count, .metadata, .guide p { line-height: 1.55; }
+.row-pick .artifact { line-height: 1.35; }
+.row-pick .scope-label { background: none; color: var(--muted); border: 1px solid var(--line); border-radius: 4px; }
+@media (max-width: 460px) {
+  .search input, .scope-filter select { font-size: 1rem; }
+  .row-pick .group { white-space: normal; overflow-wrap: anywhere; text-overflow: clip; }
+  .bottom { flex-wrap: wrap; }
+}
